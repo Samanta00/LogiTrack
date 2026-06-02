@@ -12,6 +12,7 @@ import com.api.seguranca.api.dashboard.dto.VolumePorCategoriaDTO;
 import com.api.seguranca.api.dashboard.service.DashboardService;
 import com.api.seguranca.api.viagem.entity.ViagemEntity;
 import com.api.seguranca.api.manutencao.dto.ManutencaoDTO;
+import com.api.seguranca.api.manutencao.entity.ManutencaoEntity;
 import com.api.seguranca.api.manutencao.service.ManutencaoService;
 
 
@@ -43,6 +44,10 @@ public class DashboardController {
     @GetMapping("/manutencao")
     public ResponseEntity<List<ManutencaoDTO>> getCronogramaManutencao(){
         return ResponseEntity.ok(manutencaoService.cronogramaManutencao());
+    }
+    @PostMapping("/manutencao")
+    public ManutencaoEntity criar(@RequestBody ManutencaoDTO dto){
+        return manutencaoService.salvarManutencao(dto);
     }
     @GetMapping("/ranking")
     public ResponseEntity<RankingVeiculoDTO> getRanking() {
